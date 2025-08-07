@@ -1,0 +1,212 @@
+:root {
+    --primary-blue: #002349;
+    --secondary-light-blue: #4CB6E3;
+    --tertiary-yellow: #F5BF00;
+    --text-dark: #333;
+    --text-light: #fff;
+    --border-color: #ddd;
+    --input-bg: #f9f9f9;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #1a3c63 100%);
+    color: var(--text-dark);
+}
+
+.login-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    animation: fadeIn 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container::before,
+.login-container::after {
+    content: '';
+    position: absolute;
+    opacity: 0.05;
+    border-radius: 50%;
+}
+
+.login-container::before {
+    width: 150px;
+    height: 150px;
+    background-color: var(--secondary-light-blue);
+    top: -50px;
+    left: -50px;
+    transform: rotate(45deg);
+}
+
+.login-container::after {
+    width: 180px;
+    height: 180px;
+    background-color: var(--tertiary-yellow);
+    bottom: -60px;
+    right: -60px;
+    transform: rotate(-30deg);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    margin-bottom: 25px;
+}
+
+.logo img {
+    max-width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 3px solid var(--secondary-light-blue);
+    padding: 5px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: var(--primary-blue);
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: var(--text-dark);
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: var(--input-bg);
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input[type="text"]:focus {
+    border-color: var(--secondary-light-blue);
+    box-shadow: 0 0 0 3px rgba(76, 182, 227, 0.3);
+    outline: none;
+}
+
+/* ✅ CAMPO DE CONTRASEÑA CORREGIDO Y ESTÉTICO */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+    width: 100%;
+    padding: 12px 44px 12px 12px; /* Espacio a la derecha para el ojito */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: var(--input-bg);
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.password-wrapper input:focus {
+    border-color: var(--secondary-light-blue);
+    box-shadow: 0 0 0 3px rgba(76, 182, 227, 0.3);
+    outline: none;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    cursor: pointer;
+    user-select: none;
+    color: #666;
+    background-color: transparent;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+/* Botón de login */
+.btn-login {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-login:hover {
+    background-color: #001a35;
+    transform: translateY(-2px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-login:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.forgot-password {
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+.forgot-password a {
+    color: var(--secondary-light-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
